@@ -1,6 +1,6 @@
 [package]
 name        = "turn-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "A TURN client for novo-lang, RFC 8656, as a session a caller drives over datagrams it moves itself: Allocate, Refresh, CreatePermission and ChannelBind transactions over the STUN messages of stun-nv, the TURN attributes including EVEN-PORT, RESERVATION-TOKEN, ADDITIONAL-ADDRESS-FAMILY, ADDRESS-ERROR-CODE and ICMP, the long-term credential retries for 401 and 438, the lifetimes of allocations, permissions and channels counted from caller-supplied time, Send and Data indications, and ChannelData with its padding on a stream. Over buffers the caller owns, with no allocation and no sockets. A TURN server is not implemented and says so."
 license     = "Apache-2.0"
 stability   = "experimental"

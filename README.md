@@ -69,28 +69,28 @@ fn main() [io]
     var data: stunwire.StunMsg = Vec.new()
 
     // The first Allocate carries only REQUESTED-TRANSPORT.
-    let _ = turnsess.allocate(var s, var out, stunwire.txid(1, 1))
+    turnsess.allocate(var s, var out, stunwire.txid(1, 1))
 
     // The server asks for credentials.
     let h = stunwire.parse(var out)
     var r1: stunwire.StunMsg = Vec.new()
-    let _ = stunwire.begin(var r1, stunwire.STUN_ERROR, turnwire.TURN_ALLOCATE, h.txid)
-    let _ = stunwire.add_error_code(var r1, 401, "Unauthenticated")
-    let _ = stunwire.add_str(var r1, stunwire.STUN_ATTR_REALM, "example.org")
-    let _ = stunwire.add_str(var r1, stunwire.STUN_ATTR_NONCE, "n1")
+    stunwire.begin(var r1, stunwire.STUN_ERROR, turnwire.TURN_ALLOCATE, h.txid)
+    stunwire.add_error_code(var r1, 401, "Unauthenticated")
+    stunwire.add_str(var r1, stunwire.STUN_ATTR_REALM, "example.org")
+    stunwire.add_str(var r1, stunwire.STUN_ATTR_NONCE, "n1")
     let again = turnsess.on_datagram(var s, var r1, var out, var data, stunwire.txid(2, 2))
     println("send again ${again.event == turnsess.TURN_EV_SEND}")   // send again true
 
     // The server answers the signed request with the relayed address.
     let h2 = stunwire.parse(var out)
     var r2: stunwire.StunMsg = Vec.new()
-    let _ = stunwire.begin(var r2, stunwire.STUN_SUCCESS, turnwire.TURN_ALLOCATE, h2.txid)
+    stunwire.begin(var r2, stunwire.STUN_SUCCESS, turnwire.TURN_ALLOCATE, h2.txid)
     let relayed = stunwire.addr_v4(198, 51, 100, 7, 49152)
-    let _ = stunwire.add_addr(var r2, turnwire.TURN_ATTR_XOR_RELAYED_ADDRESS, relayed, h2.txid, true)
-    let _ = turnwire.add_lifetime(var r2, 600)
+    stunwire.add_addr(var r2, turnwire.TURN_ATTR_XOR_RELAYED_ADDRESS, relayed, h2.txid, true)
+    turnwire.add_lifetime(var r2, 600)
     var key: stunmac.StunKey = Vec.new()
-    let _ = stunmac.long_term_key(stunmac.STUN_HASH_MD5, "alice", "example.org", "secret", var key)
-    let _ = stunmac.add_integrity(var r2, var key, false)
+    stunmac.long_term_key(stunmac.STUN_HASH_MD5, "alice", "example.org", "secret", var key)
+    stunmac.add_integrity(var r2, var key, false)
     let done = turnsess.on_datagram(var s, var r2, var out, var data, stunwire.txid(3, 3))
     println("allocated ${done.event == turnsess.TURN_EV_ALLOCATED} port ${s.relayed.port}")   // allocated true port 49152
 ```
