@@ -5,6 +5,13 @@ All notable changes to turn-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-12-02
+
+### Changed
+
+- `turnattr.read_channel_number`, `turnattr.read_icmp` and `turnframe.length_of` read their two or four octets with `bytes.read_u16_be` and `bytes.read_u32_be` in place of shifts and ors, 4 lines removed, 3 added.  No signature or answer changed.  The device probe is 63,384 B where it was 63,600 B, 216 B smaller.
+- The `novo` floor is `>= 0.26.10`.
+
 ## 0.1.1
 
 ### Changed

@@ -132,7 +132,7 @@ fn read_channel_number(var m: stunwire.StunMsg, h: stunwire.StunHeader) -> Int [
     let a = stunwire.find(var m, h, turnwire.TURN_ATTR_CHANNEL_NUMBER)
     if not stunwire.present(a) or a.len != 4
         return -1
-    (m[a.off] as Int << 8) | m[a.off + 1] as Int
+    bytes.read_u16_be(m, a.off)
 
 // The family a REQUESTED-ADDRESS-FAMILY attribute holds, or 0 when there is
 // none.
@@ -201,8 +201,7 @@ fn read_icmp(var m: stunwire.StunMsg, h: stunwire.StunHeader) -> TurnIcmp []
     if not stunwire.present(a) or a.len != 8
         return TurnIcmp { present: false, kind: 0, code: 0, data: 0 }
     TurnIcmp { present: true, kind: m[a.off + 2] as Int, code: m[a.off + 3] as Int,
-               data: (m[a.off + 4] as Int << 24) | (m[a.off + 5] as Int << 16)
-                   | (m[a.off + 6] as Int << 8) | m[a.off + 7] as Int }
+               data: bytes.read_u32_be(m, a.off + 4) }
 
 // The `n`th address, counting from 0, of the attributes of a type: a second
 // XOR-RELAYED-ADDRESS when a client asked for both families.  The family of

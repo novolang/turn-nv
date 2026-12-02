@@ -64,7 +64,7 @@ fn deframer() -> TurnDeframer []
 @tier(embedded)
 @no_alloc
 fn length_of(var d: TurnDeframer) -> Int []
-    let n = (d.buf[2] as Int << 8) | d.buf[3] as Int
+    let n = bytes.read_u16_be(d.buf, 2)
     let first = d.buf[0] as Int
     if first <= 3
         return stunwire.STUN_HEADER_LEN + n

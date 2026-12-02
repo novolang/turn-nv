@@ -1,6 +1,6 @@
 [package]
 name        = "turn-nv"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "A TURN client for novo-lang, RFC 8656, as a session a caller drives over datagrams it moves itself: Allocate, Refresh, CreatePermission and ChannelBind transactions over the STUN messages of stun-nv, the TURN attributes including EVEN-PORT, RESERVATION-TOKEN, ADDITIONAL-ADDRESS-FAMILY, ADDRESS-ERROR-CODE and ICMP, the long-term credential retries for 401 and 438, the lifetimes of allocations, permissions and channels counted from caller-supplied time, Send and Data indications, and ChannelData with its padding on a stream. Over buffers the caller owns, with no allocation and no sockets. A TURN server is not implemented and says so."
 license     = "Apache-2.0"
 stability   = "experimental"
@@ -9,7 +9,7 @@ layer       = "core"
 tags        = ["turn", "rfc8656", "stun", "relay", "nat", "webrtc", "ice", "channeldata", "embedded", "sans-io", "no-alloc"]
 repository  = "https://github.com/novolang/turn-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.24.1"
+novo        = ">= 0.26.10"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.
